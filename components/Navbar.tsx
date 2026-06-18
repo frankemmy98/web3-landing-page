@@ -1,38 +1,49 @@
-export default function Navbar() {
-  return (
-    <nav
-      style={{
-        position: "sticky",
-        top: 0,
-        zIndex: 50,
-        background: "rgba(5, 8, 22, 0.8)",
-        backdropFilter: "blur(10px)",
-        borderBottom: "1px solid #1f2937",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        padding: "15px 25px",
-      }}
-    >
-      {/* Logo */}
-      <div style={{ fontWeight: "bold", fontSize: "18px" }}>NovaChain</div>
+"use client";
 
-      {/* Links */}
-      <div style={{ display: "flex", gap: "20px", fontSize: "14px" }}>
-        <a href="#about">About</a>
-        <a href="#token">Token</a>
-        <a href="#roadmap">Roadmap</a>
-        <a href="#team">Team</a>
+import { useState } from "react";
+
+export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <nav className="navbar">
+      <div className="navbar-container">
+        <h2 className="logo">NovaChain</h2>
+
+        {/* Desktop Links */}
+        <div className="nav-links">
+          <a href="#about">About</a>
+          <a href="#token">Token</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#team">Team</a>
+        </div>
+
+        {/* Mobile Hamburger */}
+        <button
+          className="hamburger"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label="Toggle menu"
+        >
+          ☰
+        </button>
       </div>
 
-      {/* CTA */}
-      <button
-        style={{
-          padding: "8px 14px",
-        }}
-      >
-        Connect Wallet
-      </button>
+      {isOpen && (
+        <div className="mobile-menu">
+          <a href="#about" onClick={() => setIsOpen(false)}>
+            About
+          </a>
+          <a href="#token" onClick={() => setIsOpen(false)}>
+            Token
+          </a>
+          <a href="#roadmap" onClick={() => setIsOpen(false)}>
+            Roadmap
+          </a>
+          <a href="#team" onClick={() => setIsOpen(false)}>
+            Team
+          </a>
+        </div>
+      )}
     </nav>
   );
 }
